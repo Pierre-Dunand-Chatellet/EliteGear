@@ -118,8 +118,6 @@ nav {
     animation: pulse 2s infinite;
 }
 
-/* section volontairement très haute (500vh) pour avoir assez de scroll
-   à "consommer" avant que le carousel ait fini toute sa rotation */
 .showcase-section {
     height: 500vh;
     position: relative;
@@ -129,8 +127,6 @@ nav {
     position: sticky;
     top: 0;
     height: 100vh;
-    /* svh : sur mobile, 100vh inclut la barre d'adresse et la scene sautait
-       quand celle-ci se retracte au defilement */
     height: 100svh;
     width: 100%;
     display: flex;
@@ -140,12 +136,7 @@ nav {
     overflow: hidden;
 }
 
-/* la rotation réelle est appliquée en JS (script.js) selon le scroll,
-   ici on prépare juste la perspective 3D et une transition très courte
-   pour que ça reste fluide sans "traîner" derrière la souris */
 .carousel3d {
-    /* toute la geometrie tient dans ces trois variables : les media queries
-       n'ont plus qu'a les redefinir pour adapter le carrousel a l'ecran */
     --card-w: 320px;
     --card-h: 460px;
     --radius: 380px;
@@ -155,9 +146,6 @@ nav {
     position: absolute;
     transform-style: preserve-3d;
     will-change: transform;
-    /* la rotation se cale desormais sur des paliers de 60deg (voir script.js) :
-       il faut une transition assez longue pour que le passage d'une carte a
-       l'autre soit un glissement et non un saut */
     transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -165,7 +153,6 @@ nav {
     position: absolute;
     width: var(--card-w);
     height: var(--card-h);
-    /* chaque carte se place toute seule sur l'anneau depuis son index --i */
     transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--radius));
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -292,16 +279,8 @@ nav {
     }
 }
 
-/* ========================================================================= */
-/* AJOUTS RESPONSIVE (Mobiles & Tablettes)                                   */
-/* Le carrousel conserve ses dimensions de 320x460 (passe partout)           */
-/* ========================================================================= */
-
 @media screen and (max-width: 768px) {
 
-    /* Carrousel : les cartes gardaient 320px de large sur un ecran de 375px.
-       On redimensionne, et le rayon suit la meme proportion (380/320) pour
-       que l'anneau garde son allure. */
     .carousel3d {
         --card-w: min(300px, 76vw);
         --card-h: 420px;
@@ -324,7 +303,6 @@ nav {
         font-size: 0.85rem;
     }
 
-    /* Navigation : On centre et on empile si besoin */
     nav {
         padding: 1.5rem 5%;
         flex-direction: column;
@@ -335,7 +313,6 @@ nav {
         gap: 1.5rem;
     }
 
-    /* Hero : Réduction de la taille de la typo pour éviter les débordements */
     .hero h1 {
         font-size: 2.2rem;
         margin-bottom: 1rem;
@@ -352,7 +329,6 @@ nav {
         height: 250px;
     }
 
-    /* About section : Marges et tailles de typo ajustées */
     .about-section {
         padding: 3rem 1.5rem;
     }
@@ -370,7 +346,6 @@ nav {
 
 @media screen and (max-width: 480px) {
 
-    /* Ajustements mineurs pour les très petits smartphones */
     .hero h1 {
         font-size: 1.8rem;
     }
