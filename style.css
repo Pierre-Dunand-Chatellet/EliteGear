@@ -64,6 +64,8 @@ nav {
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
+    display: inline-block;
+    padding-block: 0.75rem;
     transition: color 0.3s;
 }
 
@@ -356,5 +358,15 @@ nav {
 
     .nav-links a {
         font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-indicator {
+        animation: none;
+    }
+
+    .carousel3d {
+        transition: opacity 0.2s;
     }
 }
